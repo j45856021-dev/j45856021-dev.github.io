@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials</title>
+<meta name="description" content="Small offline models adapt K&ndash;12 reading and math materials under rules a teacher could set. Automatic checks still leave 15&ndash;82.5% of items for the teacher, and some items that pass every check change the meaning.">
+<meta name="citation_title" content="How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_author" content="Huang, Wen">
+<meta name="citation_author" content="Liu, Jiaqi">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="AAAI-27 Bridge Program on Co-Designing Agentic AI with K-12 Teachers Supporting Learners with Specific Learning Disorders in Low-Resource Settings (AI4InclusiveEdu)">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/how-much-review-is-left.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/how-much-review-is-left.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials</h1>
+  <p>Jack Liu, Wen Huang, Jiaqi Liu</p>
+  <p class="note">AAAI-27 Bridge Program on Co-Designing Agentic AI with K&ndash;12 Teachers Supporting Learners with Specific Learning Disorders in Low-Resource Settings (AI4InclusiveEdu), Montr&eacute;al, February 2027. Accepted; non-archival.</p>
+  <p><a href="how-much-review-is-left.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Agentic AI tools could help K&ndash;12 teachers adapt reading passages and math word problems for learners with dyslexia and dyscalculia. In low-resource schools, such a tool may have to run offline on a shared laptop, so it would need a small model. We ask how much review work such a tool leaves for the teacher. We turn rules that a teacher could state in plain words, such as &ldquo;at most 15 words per sentence&rdquo; or &ldquo;keep every number&rdquo;, into automatic checks. The agent checks its own output, revises it using the failed checks, and sends what it still cannot fix to the teacher. We tested three open models with 1 to 3 billion parameters on a laptop, each on 40 reading passages and 40 word problems from public benchmarks. We set the rules ourselves and no teachers took part. After up to two revisions, the checks still left 15%&ndash;82.5% of reading items and 17.5%&ndash;40% of math items for the teacher, depending on the model. In math, more items passed with feedback from the checks than with a plain retry; in reading, the models differed. Some accepted items were still wrong. A larger local model, used as an auditor, got a different answer on 18 of 74 accepted rewrites of math problems it had solved, and flagged 5 of 53 accepted reading rewrites. A teacher would still need to spot-check accepted items.</p>
+
+  <h2>BibTeX</h2>
+<pre>@inproceedings{liu2027review,
+  title     = {How Much Review Is Left for the Teacher? Checkable Rules for
+               Small Offline Models That Adapt Reading and Math Materials},
+  author    = {Liu, Jack and Huang, Wen and Liu, Jiaqi},
+  booktitle = {AAAI-27 Bridge Program on Co-Designing Agentic AI with K-12
+               Teachers Supporting Learners with Specific Learning Disorders
+               in Low-Resource Settings (AI4InclusiveEdu)},
+  address   = {Montr{\'e}al, Canada},
+  year      = {2027},
+  note      = {Non-archival},
+  url       = {https://j45856021-dev.github.io/papers/how-much-review-is-left.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
