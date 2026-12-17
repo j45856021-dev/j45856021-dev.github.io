@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Benchmarks Rank Routing Engines but Do Not Certify Routing Gains</title>
+<meta name="description" content="Benchmark accuracy ranked nine small routing engines moderately well (Spearman 0.64), but none beat a simple nearest-neighbour rule given the same summary of past results.">
+<meta name="citation_title" content="Decision Benchmarks Rank Routing Engines but Do Not Certify Routing Gains">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_author" content="Huang, Wen">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/decision-benchmarks-routing.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/decision-benchmarks-routing.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Decision Benchmarks Rank Routing Engines but Do Not Certify Routing Gains</h1>
+  <p>Jack Liu, Wen Huang</p>
+  <p class="note">Preprint, 2026.</p>
+  <p><a href="decision-benchmarks-routing.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Small open-weight models are released as “decision engines” that pick one option from a description of a choice, and public benchmarks score them on such picks. We ask what a benchmark score says about one concrete job: choosing which of four language models should answer a request, given a short summary of how those four did on similar past requests. We test nine engines on a public decision benchmark and on 300 held-out requests from five domains. Each engine is compared with kNN32, a simple rule that picks the model with the best record on the 32 most similar past requests, using the same summary. Routing quality is the share of requests where the chosen model answered correctly. Benchmark accuracy ranks the engines' routing quality moderately well (Spearman correlation 0.64), but no engine beats kNN32; the best benchmark scorer reaches 81.7% against 83.0%. The engines gain little when the summary is correct and lose 2 to 12 points when it is attached to the wrong models. In a separate paired rerun, letting Qwen3 4B reason before it answers raised its benchmark accuracy by 8.8 points and lowered its routing quality by 13.0 points.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026decision,
+  title  = {Decision Benchmarks Rank Routing Engines but Do Not Certify
+            Routing Gains},
+  author = {Liu, Jack and Huang, Wen},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/decision-benchmarks-routing.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
