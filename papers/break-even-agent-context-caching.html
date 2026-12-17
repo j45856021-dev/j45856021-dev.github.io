@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even Rules for Agent Context Management under Prompt Caching</title>
+<meta name="description" content="One cost equation reproduces published break-evens for keep-alive pings and observation masking; at December 2026 list prices, rolling masking needs 115 to 790 later calls to pay back.">
+<meta name="citation_title" content="Break-Even Rules for Agent Context Management under Prompt Caching">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_author" content="Huang, Wen">
+<meta name="citation_author" content="Liu, Jiaqi">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/break-even-agent-context-caching.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/break-even-agent-context-caching.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Break-Even Rules for Agent Context Management under Prompt Caching</h1>
+  <p>Jack Liu, Wen Huang, Jiaqi Liu</p>
+  <p class="note">Preprint, 2026. Under review.</p>
+  <p><a href="break-even-agent-context-caching.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>LLM agents send their full context to the model on every call, and providers cache it. Reading a cached token costs a small fraction of the normal input price. Writing a token into the cache costs extra, and cache entries expire after minutes to hours. Agents manage this cost with keep-alive pings, longer cache lifetimes, compaction, observation masking, sub-agents and in-place memory edits. Published analyses of these techniques each use their own cost formula. We show that one cost equation covers them all. Each technique changes the cached prefix: it pays once to rewrite every token after the change, and it earns this back through cheaper reads or through rewrites it avoids. Each break-even therefore depends on three things: the ratio ρ of the cache-write price to the cache-read price, where the change happens, and how many calls are left. With only the parameters each paper reports, the model reproduces published break-evens for masking (45 requests) and keep-alive (9 pings, 2,910 s). At December 2026 list prices, ρ is between 12.5 and 80, up from 4 to 12.5 in July 2026. Rolling masking now needs 115 to 790 later calls to pay back, while compacting a 200k-token context needs 5 to 18. We also replay three public coding-agent traces with 236,305 sessions. With a 5-minute cache, rewrites after expiry make up 20–59% of input cost. The cheapest cache lifetime depends on the workload, and a keep-alive rule that cannot tell when a session has ended loses money on the production trace. We end with rules for where to put agent memory and when to edit it.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026breakeven,
+  title  = {Break-Even Rules for Agent Context Management under Prompt
+            Caching},
+  author = {Liu, Jack and Huang, Wen and Liu, Jiaqi},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/break-even-agent-context-caching.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
