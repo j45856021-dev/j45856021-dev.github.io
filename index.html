@@ -89,6 +89,11 @@
       <div class="note">Benchmark accuracy ranked nine small routing engines moderately well (Spearman 0.64), but none beat a simple nearest-neighbour rule given the same summary of past results.</div>
     </div>
     <div class="pub">
+      <div class="title"><a href="papers/beyond-break-even-query-programs.html">Beyond Break-Even: Validation-Aware Reuse of LLM-Generated Query Programs</a></div>
+      <div>Jack Liu. Preprint, 2026. <a href="papers/beyond-break-even-query-programs.pdf">PDF</a></div>
+      <div class="note">In a post-hoc replay on 64 WikiSQL task families, semantic screening of reused query programs had a paired token ratio of 0.629 against 0.513 for structural caching, and raised shifted correctness by only 0.195 points, with a gain in 1 of 64 families.</div>
+    </div>
+    <div class="pub">
       <div class="title"><a href="papers/who-selects.html">Who Selects? Covert Policy Steering through Rollout Selection in Decentralized GRPO</a></div>
       <div>Yike Zhang, Zuodong Xiang, Yu Sun, Simon Zhang, Jack Liu, Yizirui Fang. arXiv:2612.20458, 2026. <a href="https://arxiv.org/pdf/2612.20458">PDF</a></div>
       <div class="note">In decentralized GRPO, a worker that picks which genuine rollouts to submit can make target writing patterns far more common while passing rollout checks.</div>
@@ -112,7 +117,7 @@
 
   <section>
     <h2>Drafts</h2>
-    <p class="note">Work in progress, not peer reviewed. Each entry gives the date work on it started.</p>
+    <p class="note">Not peer reviewed. Each entry gives the date work on it started.</p>
     <div class="pub">
       <div class="title"><a href="papers/small-llms-removed-kubernetes-apis.html">Small Open LLMs Still Write Removed Kubernetes API Versions</a></div>
       <div>Jack Liu. Draft, December 2026; work started 6 December 2026. <a href="papers/small-llms-removed-kubernetes-apis.pdf">PDF</a></div>
@@ -132,6 +137,16 @@
       <div class="title"><a href="papers/asking-is-not-answering.html">Asking Is Not Answering: How Language Models Appraise Whether a Study Supports a Claim</a></div>
       <div>Jack Liu. Draft, December 2026; work started 6 December 2026. <a href="papers/asking-is-not-answering.pdf">PDF</a></div>
       <div class="note">Two 8B models judged before-and-after studies as supporting the claim in 72 of 72 replies; asked for the causal assumption, they named it every time, and 18 of 24 said it held.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/sampled-action-chunks-greedy-decoding.html">Picking Among Sampled Action Chunks Without a Verifier Did Not Detectably Beat Greedy Decoding: Three Pre-Registered Tests on a Parallel-Decoding VLA</a></div>
+      <div>Jack Liu. Draft, November 2026; work started 26 October 2026; study closed 28 November 2026. <a href="papers/sampled-action-chunks-greedy-decoding.pdf">PDF</a></div>
+      <div class="note">In pre-registered tests on 300 and 600 fresh initial states per checkpoint, picking one of several sampled action chunks did not detectably beat greedy decoding; on the RL checkpoint the medoid of 16 stayed within ±5 points of it.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/sandbox-part-of-reward.html">Is the Sandbox Part of the Reward? Replayed Agent Trajectories Are Robust to Dynamic Substrate Conditions</a></div>
+      <div>Jack Liu. Draft, November 2026; work started 26 November 2026; study closed 28 November 2026. <a href="papers/sandbox-part-of-reward.pdf">PDF</a></div>
+      <div class="note">Replaying 48 recorded agent trajectories on 13 Terminal-Bench 2.1 tasks under CPU contention, a tight memory limit, a recycled sandbox and another isolation runtime, a post-hoc analysis found that 41 of 48 kept the same verdict in all seven configurations.</div>
     </div>
   </section>
 
