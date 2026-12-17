@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Language Models Say When a Study Cannot Settle a Claim?</title>
+<meta name="description" content="Asked for a verdict first, two 8B models gave a definite verdict on 67% and 61% of study records that could not settle the claim; answering three evaluation questions first cut both to 38%.">
+<meta name="citation_title" content="Do Language Models Say When a Study Cannot Settle a Claim?">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/study-cannot-settle-claim.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/study-cannot-settle-claim.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Do Language Models Say When a Study Cannot Settle a Claim?</h1>
+  <p>Jack Liu</p>
+  <p class="note">Draft of December 2026, not peer reviewed. Work on this study started on 5 December 2026.</p>
+  <p><a href="study-cannot-settle-claim.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>A careful reader says when a study cannot settle a claim. We test whether language models do, with 144 pairs of a causal claim and a short study record about fictional drugs. In half, one planted gap leaves the claim unsettled: confounding, no control group, a wide interval, one of 20 uncorrected outcomes, another population or a surrogate outcome. Asked for a verdict first, qwen3:8b and llama3.1:8b gave a definite verdict on 67% and 61% of these. Answering the three Evaluation questions of the AAAI-27 CEER bridge call first cut both rates to 38%, with no clear advantage over generic step-by-step reasoning (40% and 44%). Twins that keep each claim but repair its gap were accepted in 358 of 360 replies, so the caution responded to the record, not to the claim's wording. Before-and-after studies were accepted under all three prompts; every bridge-prompt reply on them named the causal assumption, and 18 of 24 said it held.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026cannot,
+  title  = {Do Language Models Say When a Study Cannot Settle a Claim?},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Draft, not peer reviewed; work started 2026-12-05},
+  url    = {https://j45856021-dev.github.io/papers/study-cannot-settle-claim.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
