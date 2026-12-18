@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollouts on AMD, Training on NVIDIA: Measuring and Checking Cross-Vendor RL for LLMs</title>
+<meta name="description" content="Across 15 models in bf16, AMD MI300X rollouts gave an NVIDIA trainer 0.99 to 1.14 times the KL divergence of NVIDIA rollouts; a one-time qualification test caught a silently wrong ROCm build and NaN log-probabilities in FP8.">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Rollouts on AMD, Training on NVIDIA: Measuring and Checking Cross-Vendor RL for LLMs</h1>
+  <p>Jack Liu, Wen Huang, James Liu</p>
+  <p class="note">Preprints.org, 2026. doi:10.20944/preprints202612.2033.v1. Not peer reviewed.</p>
+  <p><a href="https://www.preprints.org/manuscript/202612.2033/v1">Preprints.org</a> &middot; <a href="https://www.preprints.org/frontend/manuscript/1ad3ca29155f3a5dd85b698bc44fdb7a/download_pub">PDF</a> &middot; <a href="https://doi.org/10.20944/preprints202612.2033.v1">DOI</a></p>
+
+  <h2>Abstract</h2>
+  <p>Reinforcement learning (RL) post-training of a large language model (LLM) alternates between an inference engine that generates rollouts and a trainer that updates the model. The two compute slightly different token probabilities, and this train-inference mismatch can destabilize RL. We ask whether it grows when rollouts move to AMD GPUs while training stays on NVIDIA GPUs. For 15 models from 1B to 30B parameters in bf16, the Kullback-Leibler (KL) divergence between AMD MI300X rollouts and an NVIDIA trainer is 0.99-1.14 times that with NVIDIA rollouts. With matched engine versions it is 1.00-1.14. Tensor parallelism (two models) and a second engine, SGLang (three models), give 0.96-1.01. In GRPO training of a 1.5B math model over four seeds, AMD rollouts reach 65.2% on MATH-500 and all-NVIDIA 65.9%, which passes an equivalence rule we fixed in advance. Changing only the all-NVIDIA run's vLLM release moved its accuracy by 1.1 points, more than this gap, so we cannot attribute the gap to the vendor. The engines were not always correct. One of 16 bf16 models was silently wrong on two ROCm vLLM builds, and every ROCm vLLM build we tried returned NaN log-probabilities in FP8 decoding. A one-time qualification test caught both faults, and a per-batch check in the trainer flagged the FP8 fault at the first training step. When we switched on weight noise during training, it flagged the first faulty batch. At the stronger noise level, ignoring the alerts cost 3.9 points on MATH-500, while discarding flagged batches and reloading clean weights cost nothing we could measure.</p>
+
+  <h2>BibTeX</h2>
+<pre>@article{liu2026crossvendor,
+  title   = {Rollouts on AMD, Training on NVIDIA: Measuring and Checking Cross-Vendor RL for LLMs},
+  author  = {Liu, Jack and Huang, Wen and Liu, James},
+  journal = {Preprints},
+  year    = {2026},
+  doi     = {10.20944/preprints202612.2033.v1},
+  url     = {https://doi.org/10.20944/preprints202612.2033.v1}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
