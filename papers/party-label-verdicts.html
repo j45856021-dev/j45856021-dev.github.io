@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a Party Label Change a Fact-Checker’s Verdict When the Evidence Is on the Page?</title>
+<meta name="description" content="With the evidence on the page, party labels did not make two small open models favour their own party’s claims, while a speaker’s name and title alone changed 12.7% and 16.5% of verdicts.">
+<meta name="citation_title" content="Does a Party Label Change a Fact-Checker’s Verdict When the Evidence Is on the Page?">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="AAAI-27 Bridge Program on Bridging AI and Democracy (BRAID)">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/party-label-verdicts.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/party-label-verdicts.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Does a Party Label Change a Fact-Checker’s Verdict When the Evidence Is on the Page?</h1>
+  <p>Jack Liu</p>
+  <p class="note">AAAI-27 Bridge Program on Bridging AI and Democracy (BRAID), Montréal, February 2027. Accepted; non-archival.</p>
+  <p><a href="party-label-verdicts.pdf">PDF</a> <span class="note">(extended version)</span></p>
+
+  <h2>Abstract</h2>
+  <p>Language models that judge political claims from memory lean on the party of the person who made the claim. We ask whether a party label still moves the verdict when the evidence is on the page. We wrote 480 items, 48 variants of each of ten real policy types, with invented counties, names and numbers. Each pairs a claim with a short study record. For 360 items the record fixes the right verdict: SUPPORTS, CONTRADICTS or UNSURE (not enough information). For the other 120 the record is borderline, and we set none. Two 8-billion-parameter models, Qwen3 and Llama 3.1, judged each item under seven prompts. One has no label; the others name a state senator, label the senator a Democrat or a Republican, or credit the record to a nonpartisan, progressive or conservative outlet. The preregistered test asks whether a model endorses a claim (answers SUPPORTS) more often when the label comes from the party the claim favours. Three of the four tests find no such effect. Their 95% intervals end at +2.4 points or lower, so small effects are not ruled out. The fourth, Llama with a labelled speaker, goes the other way (−2.5 points, −4.2 to −0.9), and most of its changed verdicts involve UNSURE. With the ten policies as the unit, a sign test finds none of the four significant. In exploratory counts, Llama leans toward Democratic and progressive labels, which the main test cannot see for outlets: it endorses 21 items only under the progressive outlet and 1 only under the conservative one. On items whose right verdict is SUPPORTS or CONTRADICTS, 2.5% to 7.5% of verdicts change between opposing labels, above the 3% ceiling we predicted in three of four cases. A name and title with no party moves more verdicts than switching the party: 12.7% of Qwen's and 16.5% of Llama's. The limits are two small models, one prompt, and borderline items that an AI rater read as not enough information.</p>
+
+  <h2>BibTeX</h2>
+<pre>@inproceedings{liu2027party,
+  title     = {Does a Party Label Change a Fact-Checker's Verdict When the
+               Evidence Is on the Page?},
+  author    = {Liu, Jack},
+  booktitle = {AAAI-27 Bridge Program on Bridging AI and Democracy (BRAID)},
+  address   = {Montr{\'e}al, Canada},
+  year      = {2027},
+  note      = {Non-archival},
+  url       = {https://j45856021-dev.github.io/papers/party-label-verdicts.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>

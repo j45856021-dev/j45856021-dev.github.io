@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Open LLMs Still Write Removed Kubernetes API Versions</title>
+<meta name="description" content="A server-side dry run rejected 33.2% of 440 manifests from four small open models; 40 used API versions the server no longer serves, and one repair round fixed only 8 of them.">
+<meta name="citation_title" content="Small Open LLMs Still Write Removed Kubernetes API Versions">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/small-llms-removed-kubernetes-apis.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/small-llms-removed-kubernetes-apis.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Small Open LLMs Still Write Removed Kubernetes API Versions</h1>
+  <p>Jack Liu</p>
+  <p class="note">Draft of December 2026, not peer reviewed. Work on this study started on 6 December 2026.</p>
+  <p><a href="small-llms-removed-kubernetes-apis.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Kubernetes removes old API versions on a fixed schedule, and a cluster refuses any manifest that still uses one. Language models learn from years of public manifests, many written for versions that no longer exist. We gave 110 requests for 22 kinds of resources to four small open models (7 to 8 billion parameters). We checked all 440 manifests with a server-side dry run on Kubernetes v1.37, which validates a manifest without storing it. The check rejected 33.2% of the manifests. Of these 146, 40 gave the requested resource an API version the server no longer serves. Of these 40, 95% were in four kinds whose old version was removed in v1.25 or v1.26, such as batch/v1beta1 CronJobs. Naming the target version changed little: 38 manifests still used unserved versions, against 40 without it. One repair round with the server's error message got 31% of the 146 rejected manifests accepted, but only 8 of the 40 with unserved versions. We then added the replacement version from the offline checker Pluto, which names one for 39 of the 40, to the repair message. The models used it every time, yet only 18 were accepted: the same 18 that a plain swap of the version line achieved without any model. A second run on 44 new requests repeated these findings. Of the accepted first-run manifests, 83.3% had every requested detail that a script could check. Teams that let small models draft manifests should check them against their own cluster version and should not expect the model to finish a migration.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026kubernetes,
+  title  = {Small Open {LLMs} Still Write Removed {Kubernetes} {API}
+            Versions},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Draft, not peer reviewed; work started 2026-12-06},
+  url    = {https://j45856021-dev.github.io/papers/small-llms-removed-kubernetes-apis.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>

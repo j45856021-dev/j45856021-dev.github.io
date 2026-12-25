@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrefixLift: Authorized Prompt Reordering for Selective Two-Party LLM Inference</title>
+<meta name="description" content="Under two-party computation, moving an authorized public instruction ahead of a private field kept peer openings at 25,600 bytes across three lengths, but it also shifted some of the model’s predictions.">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>PrefixLift: Authorized Prompt Reordering for Selective Two-Party LLM Inference</h1>
+  <p>Yu Sun, Zuodong Xiang, Yike Zhang, Simon Zhang, Jack Liu, Haolan Zheng, Xinyu Guan, Yingfan Xu, Pengcheng Xu</p>
+  <p class="note">arXiv:2612.09458, 2026.</p>
+  <p><a href="https://arxiv.org/abs/2612.09458">arXiv</a> &middot; <a href="https://arxiv.org/pdf/2612.09458">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Moving an authorized public instruction before a private field can reduce the cost of causal attention under two-party computation (2PC). We test this effect with two prompt layouts, a trusted client acting as dealer, and semi-honest workers. The workers compute one attention head's QK scores and the output projection. The client executes the remaining model operations. Across 1,440 protected Pythia-70M and Pythia-160M executions, moving the public note keeps mean peer openings at 25,600 bytes across three lengths, while total traffic still grows. Trusted-local FP32 has lower median latency on TCP loopback. On 160M, reordering drops field-copy accuracy from 113/144 to 77/144 and raises accuracy from 549/872 to 649/872 for one fixed prompt pair on the SST-2 development split. The 70M and plaintext Qwen3-0.6B results expose a shift toward negative predictions. For a finite domain of four candidate values per schema, exhaustive FP32 checks admit 12 of 36 layout changes on 160M. Subsequent protected runs preserve all 288 in-domain baseline decisions across both Pythia checkpoints. These results characterize a communication benefit and a separate prediction risk for authorized prompt reordering.</p>
+
+  <h2>BibTeX</h2>
+<pre>@article{sun2026prefixlift,
+  title   = {PrefixLift: Authorized Prompt Reordering for Selective Two-Party LLM Inference},
+  author  = {Sun, Yu and Xiang, Zuodong and Zhang, Yike and Zhang, Simon and Liu, Jack and Zheng, Haolan and Guan, Xinyu and Xu, Yingfan and Xu, Pengcheng},
+  journal = {arXiv preprint arXiv:2612.09458},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.09458}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking Among Sampled Action Chunks Without a Verifier Did Not Detectably Beat Greedy Decoding: Three Pre-Registered Tests on a Parallel-Decoding VLA</title>
+<meta name="description" content="In pre-registered tests on 300 and 600 fresh initial states per checkpoint, picking one of several sampled action chunks did not detectably beat greedy decoding; on the RL checkpoint the medoid of 16 stayed within ±5 points of it.">
+<meta name="citation_title" content="Picking Among Sampled Action Chunks Without a Verifier Did Not Detectably Beat Greedy Decoding: Three Pre-Registered Tests on a Parallel-Decoding VLA">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/sampled-action-chunks-greedy-decoding.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/sampled-action-chunks-greedy-decoding.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Picking Among Sampled Action Chunks Without a Verifier Did Not Detectably Beat Greedy Decoding: Three Pre-Registered Tests on a Parallel-Decoding VLA</h1>
+  <p>Jack Liu</p>
+  <p class="note">Draft of November 2026, not peer reviewed. Work on this study started on 26 October 2026; the study was closed on 28 November 2026.</p>
+  <p><a href="sampled-action-chunks-greedy-decoding.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>A cheap way to give a robot policy more test-time compute is to sample several actions and execute the one that agrees most with the others, or the one the policy finds most likely. We test whether this beats greedy decoding in a vision-language-action (VLA) policy that decodes a whole action chunk in one forward pass. We use three public checkpoints of one SimpleVLA-RL model for LIBERO-10: a weak and a strong supervised (SFT) checkpoint and a reinforcement-learning (RL) checkpoint, on three tasks. We ran three pre-registered tests: 60 benchmark initial states per checkpoint for two checkpoints; 300 freshly generated initial states per checkpoint for all three; and 600 further fresh states per checkpoint for two checkpoints, with pools of 16 drawn from a single forward pass at temperature 1.0. In the second test, the medoid of four sampled chunks did not differ detectably from greedy decoding on any checkpoint (Holm-adjusted p ≥ 0.28). Its success rate minus that of greedy decoding was +3.0 points (Bonferroni-level interval −2.8 to +8.9) on the weak SFT checkpoint, −4.7 (−11.1 to +1.6) on the RL checkpoint and +1.3 (−2.3 to +5.3) on the strong SFT checkpoint. The test therefore rules out a benefit of 5 points or more on the RL checkpoint and a harm of 5 points or more on the two SFT checkpoints. The third test agreed. On the RL checkpoint the medoid of 16 was within ±5 points of greedy decoding (−0.2, interval −4.6 to +4.2), and the likelihood of 16 and a single sample each ruled out a 5-point benefit. On the weak SFT checkpoint no arm gained 5 points, even in the worst case for four states lost to a run interruption. The smallest test also agreed. We give a simple reason. All candidates are independent draws from one set of per-token distributions, so the likelihood rule moves toward their token-wise mode, which is the greedy chunk, and the medoid moves toward their token-wise median. An open-loop probe with up to 32 samples shows both rules approaching the greedy chunk as the pool grows. Drawing the whole pool from one forward pass removed most of the extra compute but not the result. For this kind of policy, picking among samples of its own logits is not a reliable gain; useful selection probably needs information the logits do not contain.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026picking,
+  title  = {Picking Among Sampled Action Chunks Without a Verifier Did
+            Not Detectably Beat Greedy Decoding: Three Pre-Registered
+            Tests on a Parallel-Decoding {VLA}},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Draft, not peer reviewed; work started 2026-10-26; study closed 2026-11-28},
+  url    = {https://j45856021-dev.github.io/papers/sampled-action-chunks-greedy-decoding.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>

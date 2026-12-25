@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Liu</title>
+<meta name="author" content="Jack Liu">
+<meta name="description" content="Jack Liu, Principal Software Engineer at Microsoft, working on AI infrastructure, LLM serving and post-training systems.">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0; }
+  .tagline { color: var(--muted); margin: 4px 0 12px; }
+  .links a { margin-right: 16px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul { padding-left: 20px; margin: 0; }
+  li { margin: 6px 0; }
+  .pub { margin: 0 0 16px; }
+  .pub .title { font-weight: 600; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Jack Liu</h1>
+    <p class="tagline">Principal Software Engineer, Microsoft &middot; AI infrastructure</p>
+    <p class="links">
+      <a href="https://scholar.google.com/citations?user=yZ1kTYQAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0001-1536-2683">ORCID</a>
+      <a href="https://github.com/j45856021-dev">GitHub</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>I am a Principal Software Engineer at Microsoft, where I work on AI infrastructure for Azure Kubernetes Service (AKS): GPU workload orchestration, model delivery, and running LLM post-training and serving on Kubernetes. I contribute to <a href="https://learn.microsoft.com/en-us/azure/aks/intro-aks-automatic">AKS Automatic</a> and to <a href="https://learn.microsoft.com/en-us/azure/aks/ai-manager/concepts">AI Manager</a> (preview), which deploys open-weight models on AKS behind an OpenAI-compatible endpoint.</p>
+    <p>My research focuses on the reliability and efficiency of large-scale AI systems: LLM serving under agentic workloads, KV-cache and memory-tier management, infrastructure for LLM post-training, and evaluation integrity.</p>
+  </section>
+
+  <section>
+    <h2>Accepted papers</h2>
+    <div class="pub">
+      <div class="title"><a href="papers/break-even-agent-context-caching.html">Break-Even Rules for Agent Context Management under Prompt Caching</a></div>
+      <div>Jack Liu, Wen Huang, Jiaqi Liu. Context4Agents Workshop at WSDM 2027, Hong Kong, February 2027. Accepted; invited for an oral presentation. <a href="papers/break-even-agent-context-caching.pdf">PDF</a></div>
+      <div class="note">One cost equation covers keep-alive pings, cache lifetimes, compaction, masking and sub-agents, and agrees with published break-evens. On 236,305 public coding-agent sessions, the extra cost of rewrites after a 5-minute cache expires is an estimated 20&ndash;59% of input cost.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/party-label-verdicts.html">Does a Party Label Change a Fact-Checker&rsquo;s Verdict When the Evidence Is on the Page?</a></div>
+      <div>Jack Liu. AAAI-27 Bridge Program on Bridging AI and Democracy (BRAID), Montr&eacute;al, February 2027. Accepted; non-archival. <a href="papers/party-label-verdicts.pdf">PDF</a></div>
+      <div class="note">With the evidence on the page, party labels did not make two small open models favour their own party&rsquo;s claims, while a speaker&rsquo;s name and title alone changed 12.7% and 16.5% of verdicts.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/how-much-review-is-left.html">How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials</a></div>
+      <div>Jack Liu, Wen Huang, Jiaqi Liu. AAAI-27 AI4InclusiveEdu Bridge Program, Montr&eacute;al, February 2027. Accepted. <a href="papers/how-much-review-is-left.pdf">PDF</a></div>
+      <div class="note">Turns rules a teacher can state in plain words into automatic checks for small offline models; after up to two revisions, the checks still left 15% to 82.5% of reading items and 17.5% to 40% of math items for the teacher, depending on the model.</div>
+    </div>
+    <div class="pub">
+      <div class="title">When Random Masks Forget Less: Gradient Attribution and the Stability&ndash;Plasticity Trade-Off in Continual LoRA</div>
+      <div>Yu Sun, Jack Liu, Junwei Zhou, Zuodong Xiang, Yike Zhang, Pengcheng Xu, Xinyu Guan, Ruoyun Ma, Yingfan Xu, Hailu Xu. AAAI-27 Workshop on Multi-Objective and Multi-Task Optimization for Robust AI (MultiRobust), Montr&eacute;al, February 2027. Accepted.</div>
+      <div class="note">With each mask limited to 10% of one LoRA factor, a random mask forgot less of earlier tasks than a gradient-ranked mask in all seven paired runs on Qwen2.5-3B (mean loss growth 0.294 against 0.449); its cost in accuracy is still open.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preprints</h2>
+    <div class="pub">
+      <div class="title"><a href="papers/cross-vendor-rl-amd-nvidia.html">Rollouts on AMD, Training on NVIDIA: Measuring and Checking Cross-Vendor RL for LLMs</a></div>
+      <div>Jack Liu, Wen Huang, James Liu. Preprints.org, 2026. doi:10.20944/preprints202612.2033.v1. <a href="https://www.preprints.org/frontend/manuscript/1ad3ca29155f3a5dd85b698bc44fdb7a/download_pub">PDF</a></div>
+      <div class="note">Across 15 models in bf16, AMD MI300X rollouts gave an NVIDIA trainer 0.99 to 1.14 times the KL divergence of NVIDIA rollouts; a one-time qualification test caught a silently wrong ROCm build and NaN log-probabilities in FP8.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/how-many-agent-skills-fit.html">How Many Agent Skills Fit? Measuring Skill-Listing Overflow in GitHub Repositories</a></div>
+      <div>Jack Liu. Preprint, 2026. Under review. <a href="papers/how-many-agent-skills-fit.pdf">PDF</a></div>
+      <div class="note">By the documented rules, Claude Code’s skill listing is over its 8,000-character fallback in 1,386 of 61,885 GitHub repositories with project skills (2.2%), and these repositories hold a quarter of the skills.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/per-agent-skill-copies.html">Per-Agent Copies of Agent Skills in Open-Source Repositories</a></div>
+      <div>Jack Liu, Yu Sun, Jiaqi Liu, Wen Huang, Wenrui Fang, Junru Zhu, Meimei Zhang. Preprint, 2026. Under review. <a href="papers/per-agent-skill-copies.pdf">PDF</a></div>
+      <div class="note">In 26.3% of 71,198 groups of same-named skills kept in two or more agent directories, the copies are not all identical; where a .claude copy differs, the description differs in 20.7% of pairs.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/persian-ra-minimal-pairs.html">When Does Persian rā Become English “the”? Minimal Pairs with Six Open Language Models</a></div>
+      <div>Jack Liu. Preprint, 2026. Under review. <a href="papers/persian-ra-minimal-pairs.pdf">PDF</a></div>
+      <div class="note">In six open models, adding the Persian object marker <em>rā</em> to a bare noun raised the share of English <em>the</em> by 10.4 to 17.6 points, but by only 0.6 to 4.0 on nouns with the indefinite suffix <em>-i</em>.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/decision-benchmarks-routing.html">Decision Benchmarks Rank Routing Engines but Do Not Certify Routing Gains</a></div>
+      <div>Jack Liu, Wen Huang. Preprint, 2026. <a href="papers/decision-benchmarks-routing.pdf">PDF</a></div>
+      <div class="note">Benchmark accuracy ranked nine small routing engines moderately well (Spearman 0.64), but none beat a simple nearest-neighbour rule given the same summary of past results.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/beyond-break-even-query-programs.html">Beyond Break-Even: Validation-Aware Reuse of LLM-Generated Query Programs</a></div>
+      <div>Jack Liu. Preprint, 2026. <a href="papers/beyond-break-even-query-programs.pdf">PDF</a></div>
+      <div class="note">In a post-hoc replay on 64 WikiSQL task families, semantic screening of reused query programs had a paired token ratio of 0.629 against 0.513 for structural caching, and raised shifted correctness by only 0.195 points, with a gain in 1 of 64 families.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/who-selects.html">Who Selects? Covert Policy Steering through Rollout Selection in Decentralized GRPO</a></div>
+      <div>Yike Zhang, Zuodong Xiang, Yu Sun, Simon Zhang, Jack Liu, Yizirui Fang. arXiv:2612.20458, 2026. <a href="https://arxiv.org/pdf/2612.20458">PDF</a></div>
+      <div class="note">In decentralized GRPO, a worker that picks which genuine rollouts to submit can make target writing patterns far more common while passing rollout checks.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/prefixlift.html">PrefixLift: Authorized Prompt Reordering for Selective Two-Party LLM Inference</a></div>
+      <div>Yu Sun, Zuodong Xiang, Yike Zhang, Simon Zhang, Jack Liu, Haolan Zheng, Xinyu Guan, Yingfan Xu, Pengcheng Xu. arXiv:2612.09458, 2026. <a href="https://arxiv.org/pdf/2612.09458">PDF</a></div>
+      <div class="note">Under two-party computation, moving an authorized public instruction ahead of a private field kept peer openings at 25,600 bytes across three lengths, but it also shifted some of the model&rsquo;s predictions.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/bursts-outlast-themselves.html">Bursts That Outlast Themselves: Persistent Degradation in Prefix-Cached Agent Serving</a></div>
+      <div>Wen Huang, Jack Liu. arXiv:2611.13412, 2026. <a href="https://arxiv.org/pdf/2611.13412">PDF</a></div>
+      <div class="note">A few minutes of extra load can leave a prefix-cached LLM server at about half its throughput with a growing backlog; a KV-demand budgeter prevented the collapse in every tested run.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/lookup-table-prefetch-deadlines.html">Placing LLM Lookup Tables by Per-Layer Prefetch Deadlines</a></div>
+      <div>Wen Huang, Jack Liu. arXiv:2611.13413, 2026. <a href="https://arxiv.org/pdf/2611.13413">PDF</a></div>
+      <div class="note">Places large n-gram lookup tables on NVMe by each layer&rsquo;s prefetch deadline, cutting host memory by 84% while time per output token rose at most 1.4%.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Drafts</h2>
+    <p class="note">Not peer reviewed. Each entry gives the date work on it started.</p>
+    <div class="pub">
+      <div class="title"><a href="papers/small-llms-removed-kubernetes-apis.html">Small Open LLMs Still Write Removed Kubernetes API Versions</a></div>
+      <div>Jack Liu. Draft, December 2026; work started 6 December 2026. <a href="papers/small-llms-removed-kubernetes-apis.pdf">PDF</a></div>
+      <div class="note">A server-side dry run rejected 33.2% of 440 manifests from four small open models; 40 used API versions the server no longer serves, and one repair round fixed only 8 of them.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/model-behind-check-changes.html">When the Model Behind a Check Changes: How Updates, Quantization and Serving Move Single Verdicts</a></div>
+      <div>Jack Liu. Draft, December 2026; work started 5 December 2026. <a href="papers/model-behind-check-changes.pdf">PDF</a></div>
+      <div class="note">Version updates of open 7–8B models changed 11.8% to 32.8% of single verdicts in a claim check and turned some right verdicts wrong even when accuracy rose; 24 canary records would catch each update with probability 0.95.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/study-cannot-settle-claim.html">Do Language Models Say When a Study Cannot Settle a Claim?</a></div>
+      <div>Jack Liu. Draft, December 2026; work started 5 December 2026. <a href="papers/study-cannot-settle-claim.pdf">PDF</a></div>
+      <div class="note">Asked for a verdict first, two 8B models gave a definite verdict on 67% and 61% of study records that could not settle the claim; answering three evaluation questions first cut both to 38%.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/asking-is-not-answering.html">Asking Is Not Answering: How Language Models Appraise Whether a Study Supports a Claim</a></div>
+      <div>Jack Liu. Draft, December 2026; work started 6 December 2026. <a href="papers/asking-is-not-answering.pdf">PDF</a></div>
+      <div class="note">Two 8B models judged before-and-after studies as supporting the claim in 72 of 72 replies; asked for the causal assumption, they named it every time, and 18 of 24 said it held.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/sampled-action-chunks-greedy-decoding.html">Picking Among Sampled Action Chunks Without a Verifier Did Not Detectably Beat Greedy Decoding: Three Pre-Registered Tests on a Parallel-Decoding VLA</a></div>
+      <div>Jack Liu. Draft, November 2026; work started 26 October 2026; study closed 28 November 2026. <a href="papers/sampled-action-chunks-greedy-decoding.pdf">PDF</a></div>
+      <div class="note">In pre-registered tests on 300 and 600 fresh initial states per checkpoint, picking one of several sampled action chunks did not detectably beat greedy decoding; on the RL checkpoint the medoid of 16 stayed within ±5 points of it.</div>
+    </div>
+    <div class="pub">
+      <div class="title"><a href="papers/sandbox-part-of-reward.html">Is the Sandbox Part of the Reward? Replayed Agent Trajectories Are Robust to Dynamic Substrate Conditions</a></div>
+      <div>Jack Liu. Draft, November 2026; work started 26 November 2026; study closed 28 November 2026. <a href="papers/sandbox-part-of-reward.pdf">PDF</a></div>
+      <div class="note">Replaying 48 recorded agent trajectories on 13 Terminal-Bench 2.1 tasks under CPU contention, a tight memory limit, a recycled sandbox and another isolation runtime, a post-hoc analysis found that 41 of 48 kept the same verdict in all seven configurations.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Service</h2>
+    <ul>
+      <li><strong>Reviewer:</strong> The ACM Web Conference 2027 (Research Track); ACM/IEEE HRI 2027 (Late-Breaking Reports); IEEE SysCon 2027; ECIS 2027; Pattern Recognition (Elsevier); Journal of Open Research Software; AAAI-27 workshops on Foundation Models for Multisensory Intelligence (Making Sense) and on Social Simulation with LLMs (Social Sim'27); AAAI-27 Bridge: From Agent Benchmarks to Deployment Evidence (Bench2Evidence).</li>
+      <li><strong>Program committees:</strong> AAAI-27 Workshop on Trustworthy Evolution of AI Agents (Trust4RSI-Agent); BlockSys 2027 (Technical Program Committee); IEEE HPCA 2027 (Artifact Evaluation Committee).</li>
+      <li><strong>Software and book review:</strong> pyOpenSci software peer review (<a href="https://github.com/pyOpenSci/software-submission/issues/372">PySAD</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/375">scikit-clarans</a>); Manning Publications (technical reviewer).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open source</h2>
+    <p>Merged pull requests to open-source machine-learning and scientific-computing projects: <a href="https://github.com/qdrant/qdrant-client/pull/1560">Qdrant client</a>, <a href="https://github.com/qdrant/fastembed/pull/801">FastEmbed</a>, <a href="https://github.com/unum-cloud/USearch/pull/802">USearch</a>, <a href="https://github.com/Lightning-AI/litData/pull/947">LitData</a>, <a href="https://github.com/TylerYep/torchinfo/pull/424">torchinfo</a>, <a href="https://github.com/speechbrain/speechbrain/pull/3105">SpeechBrain</a>, <a href="https://github.com/pymc-devs/pymc/pull/8490">PyMC</a>, <a href="https://github.com/arviz-devs/arviz/pull/2626">ArviZ</a>, <a href="https://github.com/cornellius-gp/linear_operator/pull/146">linear_operator</a>, <a href="https://github.com/TorchDR/TorchDR/pull/390">TorchDR</a>, <a href="https://github.com/PythonOT/POT/pull/891">POT</a>, <a href="https://github.com/geoopt/geoopt/pull/268">geoopt</a>, <a href="https://github.com/lmcinnes/umap/pull/1314">UMAP</a>, <a href="https://github.com/tslearn-team/tslearn/pull/772">tslearn</a>, <a href="https://github.com/sktime/skbase/pull/608">skbase</a>, <a href="https://github.com/JustGlowing/minisom/pull/215">MiniSom</a>, <a href="https://github.com/CMA-ES/pycma/pull/378">pycma</a>, <a href="https://github.com/csinva/imodels/pull/317">imodels</a> and category_encoders (<a href="https://github.com/scikit-learn-contrib/category_encoders/pull/539">#539</a>, <a href="https://github.com/scikit-learn-contrib/category_encoders/pull/540">#540</a>). Contributor to <a href="https://github.com/ai-infra-bench/ai-infra-bench">AI Infra Bench</a>. See <a href="https://github.com/search?q=author%3Aj45856021-dev+is%3Apr+is%3Amerged+-user%3Aj45856021-dev&amp;type=pullrequests">all merged pull requests</a> on GitHub.</p>
+  </section>
+
+  <footer>Personal website. Views are my own. Last updated December 2026.</footer>
+</main>
+</body>
+</html>

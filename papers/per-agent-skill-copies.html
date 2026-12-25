@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per-Agent Copies of Agent Skills in Open-Source Repositories</title>
+<meta name="description" content="In 26.3% of 71,198 groups of same-named skills kept in two or more agent directories, the copies are not all identical; where a .claude copy differs, the description differs in 20.7% of pairs.">
+<meta name="citation_title" content="Per-Agent Copies of Agent Skills in Open-Source Repositories">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_author" content="Sun, Yu">
+<meta name="citation_author" content="Liu, Jiaqi">
+<meta name="citation_author" content="Huang, Wen">
+<meta name="citation_author" content="Fang, Wenrui">
+<meta name="citation_author" content="Zhu, Junru">
+<meta name="citation_author" content="Zhang, Meimei">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/per-agent-skill-copies.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/per-agent-skill-copies.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Per-Agent Copies of Agent Skills in Open-Source Repositories</h1>
+  <p>Jack Liu, Yu Sun, Jiaqi Liu, Wen Huang, Wenrui Fang, Junru Zhu, Meimei Zhang</p>
+  <p class="note">Preprint, 2026. Under review.</p>
+  <p><a href="per-agent-skill-copies.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Coding agents such as Claude Code and Codex load skills: folders with a SKILL.md file whose description tells the agent when to use it. Each agent looks for skills in its own directory, so a repository serving several agents may keep a copy for each. In GitSkills v1.0.0, 10,954 repositories hold 71,198 groups of same-named skill folders in two or more agent directories of one project. In 26.3% of these groups the files are not all identical (25.4% to 29.1% under five robustness checks); line endings, white space and front-matter syntax explain only 3.1% of these differences. Where a .claude copy and another copy differ, the description differs in 20.7% of 15,912 pairs after normalizing and masking agent names. Swapping in the other copy's description flips whether two open-weight models pick that skill out of eight in 3.25% and 5.25% of trials with model-written requests; reversing the list flips 3.25% and 5.5%. For requests written to fit only one copy, the swap flips 6.9% and 8.7%. Two large language model (LLM) coders agree that 37 of 100 sampled differing groups adapt the skill to one agent and 28 hold another version. Copies in .codex differ from their .claude copy in 35.4% of 8,144 groups, among the highest shares. Of the distinct skill texts in nine tool-specific directories, 8.1% name Claude Code or its files or tools. Studies that count skills should detect per-agent copies; teams that keep copies could generate them from one source and check them in continuous integration.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026copies,
+  title  = {Per-Agent Copies of Agent Skills in Open-Source Repositories},
+  author = {Liu, Jack and Sun, Yu and Liu, Jiaqi and Huang, Wen and Fang, Wenrui and Zhu, Junru and Zhang, Meimei},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/per-agent-skill-copies.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
