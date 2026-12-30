@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When the Model Behind a Check Changes: How Updates, Quantization and Serving Move Single Verdicts</title>
-<meta name="description" content="Version updates of open 7–8B models changed 11.8% to 32.8% of single verdicts in a claim check and turned some right verdicts wrong even when accuracy rose; 24 canary records would catch each update with probability 0.95.">
-<meta name="citation_title" content="When the Model Behind a Check Changes: How Updates, Quantization and Serving Move Single Verdicts">
+<title>When the Model Behind a Check Changes: How Updates, Quantization and Serving Settings Move Single Verdicts</title>
+<meta name="description" content="Version updates of open 7–8B models changed 11.8% to 32.8% of single verdicts in a claim check and turned some right verdicts wrong even when accuracy rose; re-running a fixed set of 24 records took 58 seconds and showed changed verdicts on every new file and serving setting.">
+<meta name="citation_title" content="When the Model Behind a Check Changes: How Updates, Quantization and Serving Settings Move Single Verdicts">
 <meta name="citation_author" content="Liu, Jack">
 <meta name="citation_publication_date" content="2026">
 <meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/model-behind-check-changes.pdf">
@@ -32,21 +32,22 @@
 <main>
   <p class="note"><a href="../">Jack Liu</a></p>
 
-  <h1>When the Model Behind a Check Changes: How Updates, Quantization and Serving Move Single Verdicts</h1>
+  <h1>When the Model Behind a Check Changes: How Updates, Quantization and Serving Settings Move Single Verdicts</h1>
   <p>Jack Liu</p>
-  <p class="note">Draft of December 2026, not peer reviewed. Work on this study started on 5 December 2026.</p>
+  <p class="note">Preprint, 2026.</p>
   <p><a href="model-behind-check-changes.pdf">PDF</a></p>
 
   <h2>Abstract</h2>
-  <p>Many natural language processing (NLP) systems ask a language model for one decision per input, for example whether a study supports a claim. The model behind that call changes: vendors ship new versions, operators store the weights at another precision, and servers batch requests differently. We ran one such check, which answers SUPPORTS, CONTRADICTS or UNRESOLVED, on 204 study records whose correct verdict is fixed by construction and on 180 real claim–abstract pairs, using open 7–8B models. We counted the single verdicts that each kind of change moves. Version updates changed 11.8% to 21.1% of verdicts on the constructed records and 25.0% to 32.8% on the real ones. Each update turned some right verdicts wrong, even when accuracy rose. When the model reasoned before answering, storing the same weights in another 4-bit format changed 33 verdicts, and serving the same file one request at a time instead of eight changed 6. Exact repeats moved at most one verdict. A run under the same model name, made the night before, differed in 5 reasoning-first verdicts, and its log did not record the fields that could tell why. We show which log fields tell the changes apart. We also show how to size a canary set, a small fixed set of records with known verdicts that is re-run after every change. At the change rates we saw, 24 records would catch each version update with probability 0.95 and take 7.9 minutes on one laptop, against 67 for the full set.</p>
+  <p>Teams that serve a language model change it for speed and cost. They move to a new model version, store the weights in a smaller format, or let the server handle more requests at once. Performance tests of such changes measure latency, throughput and sometimes accuracy, but not whether single answers stay the same. We measured both for one check that answers SUPPORTS, CONTRADICTS or UNRESOLVED. It ran on 204 templated study records and 180 SciFact claim–abstract pairs with known verdicts, using open models with 7 to 8 billion parameters on one laptop. Version updates changed 11.8% to 21.1% of verdicts on the templated records and 25.0% to 32.8% on SciFact, and each turned some right verdicts wrong, even when accuracy rose. On the templated records, the Q4_0 file of the same Llama 3.1 model was the fastest run. When the model reasoned before answering, this file scored 6.9 points higher than the default file, yet turned 9 right verdicts wrong. Serving one request at a time instead of eight changed 6 verdicts; reruns showed that requests running together, not the slot setting, caused this. Exact repeats moved at most one verdict. We show which logged fields tell these changes apart. A fixed canary set of 24 records with known verdicts took 58 seconds to re-run. Run alone on each new file and serving setting, it showed changed verdicts every time; checked afterwards, it also held changed verdicts for each version update, but none of the smallest differences.</p>
 
   <h2>BibTeX</h2>
 <pre>@misc{liu2026checker,
   title  = {When the Model Behind a Check Changes: How Updates,
-            Quantization and Serving Move Single Verdicts},
+            Quantization and Serving Settings Move Single
+            Verdicts},
   author = {Liu, Jack},
   year   = {2026},
-  note   = {Draft, not peer reviewed; work started 2026-12-05},
+  note   = {Preprint},
   url    = {https://j45856021-dev.github.io/papers/model-behind-check-changes.html}
 }</pre>
 

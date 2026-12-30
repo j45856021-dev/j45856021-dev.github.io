@@ -34,11 +34,11 @@
 
   <h1>Small Open LLMs Still Write Removed Kubernetes API Versions</h1>
   <p>Jack Liu</p>
-  <p class="note">Draft of December 2026, not peer reviewed. Work on this study started on 6 December 2026.</p>
+  <p class="note">Preprint, 2026.</p>
   <p><a href="small-llms-removed-kubernetes-apis.pdf">PDF</a></p>
 
   <h2>Abstract</h2>
-  <p>Kubernetes removes old API versions on a fixed schedule, and a cluster refuses any manifest that still uses one. Language models learn from years of public manifests, many written for versions that no longer exist. We gave 110 requests for 22 kinds of resources to four small open models (7 to 8 billion parameters). We checked all 440 manifests with a server-side dry run on Kubernetes v1.37, which validates a manifest without storing it. The check rejected 33.2% of the manifests. Of these 146, 40 gave the requested resource an API version the server no longer serves. Of these 40, 95% were in four kinds whose old version was removed in v1.25 or v1.26, such as batch/v1beta1 CronJobs. Naming the target version changed little: 38 manifests still used unserved versions, against 40 without it. One repair round with the server's error message got 31% of the 146 rejected manifests accepted, but only 8 of the 40 with unserved versions. We then added the replacement version from the offline checker Pluto, which names one for 39 of the 40, to the repair message. The models used it every time, yet only 18 were accepted: the same 18 that a plain swap of the version line achieved without any model. A second run on 44 new requests repeated these findings. Of the accepted first-run manifests, 83.3% had every requested detail that a script could check. Teams that let small models draft manifests should check them against their own cluster version and should not expect the model to finish a migration.</p>
+  <p>Kubernetes removes old API versions on a fixed schedule, and a cluster refuses any manifest that still uses one. Language models learn from years of public manifests, many written for versions that no longer exist. We gave 110 synthetic requests for 22 kinds of resources to four small open models (7 to 8 billion parameters, 4-bit) and checked all 440 manifests with a server-side dry run on Kubernetes v1.37.0. The check rejected 33.2% of them. Of these 146, 40 gave the requested resource an API version the server no longer serves, 95% of them in four kinds whose old version was removed in v1.25 or v1.26, such as batch/v1beta1 CronJobs. Naming the target version in the request changed little (38 unserved versions, against 40). One repair round with the server’s error message fixed only 8 of the 40. When the message also named the replacement version, from the offline checker Pluto, the models switched every time, yet the server accepted only 18 of 39. In 38 of the 39, the model returned exactly the file that a plain swap of the version line gives, and the swap got the same 18 accepted. The others failed on fields that the newer version rejects, which the first error message never mentioned. A second run on 44 new requests in the same style gave the same picture. Teams that let small models draft manifests should check them against each cluster’s own version, swap removed versions with a tool, and then check the file again.</p>
 
   <h2>BibTeX</h2>
 <pre>@misc{liu2026kubernetes,
@@ -46,7 +46,7 @@
             Versions},
   author = {Liu, Jack},
   year   = {2026},
-  note   = {Draft, not peer reviewed; work started 2026-12-06},
+  note   = {Preprint},
   url    = {https://j45856021-dev.github.io/papers/small-llms-removed-kubernetes-apis.html}
 }</pre>
 

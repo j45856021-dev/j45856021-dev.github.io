@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Language Models Name a Study’s Flaw and Still Accept the Claim</title>
+<meta name="description" content="Two 8B models judged claims against study records with one planted gap, such as a missing control group; of their 115 unsupported verdicts that came with reasoning, 89 named the gap, and 31 said that it leaves the claim open and then accepted the claim.">
+<meta name="citation_title" content="Small Language Models Name a Study’s Flaw and Still Accept the Claim">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/names-flaw-accepts-claim.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/names-flaw-accepts-claim.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Small Language Models Name a Study’s Flaw and Still Accept the Claim</h1>
+  <p>Jack Liu</p>
+  <p class="note">Preprint, 2026.</p>
+  <p><a href="names-flaw-accepts-claim.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>People have begun to ask language models whether a study supports a claim. When the study cannot settle the claim, the right answer is to say so. We test this with 144 pairs of a causal claim and a short clinical study record about made-up drugs. In half of the records one planted gap, such as a missing control group, leaves the claim open. Asked for a verdict first, two open 8B models gave a definite verdict on 67% and 61% of these records anyway; reasoning before the verdict lowered this to 40% and 44%. What remained sat mostly on two gaps: all 72 replies about studies without a control group accepted the claim, and so did 67 of 72 about a claim picked from 20 tested outcomes. The models had often noticed. Of 115 unsupported verdicts that came with reasoning, 89 named the planted gap, and 31 said that it leaves the claim open and then accepted the claim. Four older models let the same two gaps through, and a newer Llama named the missing control group every time, where the older one never did, only to accept the same claims. When a model did act on a gap, it accepted a twin record with the gap repaired in 182 of 183 cases. One overall score hides such misses; checkers of scientific claims should be scored gap by gap.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026flaw,
+  title  = {Small Language Models Name a Study's Flaw and Still Accept the
+            Claim},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/names-flaw-accepts-claim.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
