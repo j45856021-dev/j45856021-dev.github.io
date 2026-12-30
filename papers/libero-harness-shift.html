@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Gains of Vision-Language-Action Policies on LIBERO Shrink Outside Their Own Evaluation Harness</title>
+<meta name="description" content="Swapping the harness reverses the ranking on LIBERO-Long: RLinf’s checkpoint leads by 19.6 percentage points in its own harness and trails by 17.0 in the other.">
+<meta name="citation_title" content="RL Gains of Vision-Language-Action Policies on LIBERO Shrink Outside Their Own Evaluation Harness">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/libero-harness-shift.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/libero-harness-shift.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>RL Gains of Vision-Language-Action Policies on LIBERO Shrink Outside Their Own Evaluation Harness</h1>
+  <p>Jack Liu</p>
+  <p class="note">Preprint, 2026.</p>
+  <p><a href="libero-harness-shift.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Reinforcement learning (RL) after supervised fine-tuning (SFT) is reported to lift vision-language-action (VLA) policies above 90% success on the LIBERO benchmark, but each framework tests in its own evaluation harness. We run five RL checkpoints from the frameworks RLinf and SimpleVLA-RL, and their SFT starting checkpoints, in both harnesses (SimpleVLA-RL’s re-implemented by us). Swapping the harness reverses the ranking on LIBERO-Long: RLinf’s checkpoint leads by 19.6 percentage points in its own harness and trails by 17.0 in the other. On all four suites, RLinf’s RL checkpoints lose 8.0 to 14.8 points there, while their SFT checkpoints gain. Most of this comes from the image pipeline, mainly its crop, and the gripper command while the scene settles. Averaged over four camera turns of up to 5 degrees, the gains of all five over SFT shrink by 9.6 to 32.2 points but stay positive. In a flow-matching π<sub>0</sub> pair and a pair with a strong SFT checkpoint, the crop effect is clear only at a tighter crop, and camera turns do not clearly shrink the strong pair’s gain. On fresh initial states, RLinf’s LIBERO-Long checkpoint keeps 94% of its gain. Rerunning RL in a fixed harness (one seed) clearly tied the gain to that harness only at a later, secondary readout, not at our primary one. Varying crop and gripper command per episode left no clear dependence, but success in RLinf’s harness fell beyond our pre-specified bound. We propose a harness card and provide code to run a checkpoint in both harnesses.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026rlgains,
+  title  = {{RL} Gains of Vision-Language-Action Policies on {LIBERO} Shrink
+            Outside Their Own Evaluation Harness},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/libero-harness-shift.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
