@@ -79,6 +79,11 @@
       <div class="note">Across 15 models in bf16, AMD MI300X rollouts gave an NVIDIA trainer 0.99 to 1.14 times the KL divergence of NVIDIA rollouts; a one-time qualification test caught a silently wrong ROCm build and NaN log-probabilities in FP8.</div>
     </div>
     <div class="pub">
+      <div class="title"><a href="papers/slicing-vision-encoder.html">Slicing the Vision Encoder Between Scheduler Iterations: What It Buys and What It Costs on Mixed Text and Image Traffic</a></div>
+      <div>Muhan Zhao*, Jack Liu*, Jiaqi Liu*, Wen Huang, Dixuan Zhao (*equal contribution). Preprint, 2026. <a href="papers/slicing-vision-encoder.pdf">PDF</a></div>
+      <div class="note">A scheduling policy, implemented as a shim in SGLang&rsquo;s scheduler, that runs the vision encoder in slices of whole layers, with about 20 ms of encoder work per iteration.</div>
+    </div>
+    <div class="pub">
       <div class="title"><a href="papers/how-many-agent-skills-fit.html">How Many Agent Skills Fit? Measuring Skill-Listing Overflow in GitHub Repositories</a></div>
       <div>Jack Liu. Preprint, 2026. Under review. <a href="papers/how-many-agent-skills-fit.pdf">PDF</a></div>
       <div class="note">By the documented rules, Claude Code’s skill listing is over its 8,000-character fallback in 1,386 of 61,885 GitHub repositories with project skills (2.2%), and these repositories hold a quarter of the skills.</div>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slicing the Vision Encoder Between Scheduler Iterations: What It Buys and What It Costs on Mixed Text and Image Traffic</title>
+<meta name="description" content="A scheduling policy, implemented as a shim in SGLang&#x27;s scheduler, that runs the vision encoder in slices of whole layers, with about 20 ms of encoder work per iteration.">
+<meta name="citation_title" content="Slicing the Vision Encoder Between Scheduler Iterations: What It Buys and What It Costs on Mixed Text and Image Traffic">
+<meta name="citation_author" content="Zhao, Muhan">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_author" content="Liu, Jiaqi">
+<meta name="citation_author" content="Huang, Wen">
+<meta name="citation_author" content="Zhao, Dixuan">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/slicing-vision-encoder.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/slicing-vision-encoder.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>Slicing the Vision Encoder Between Scheduler Iterations: What It Buys and What It Costs on Mixed Text and Image Traffic</h1>
+  <p>Muhan Zhao*, Jack Liu*, Jiaqi Liu*, Wen Huang, Dixuan Zhao</p>
+  <p class="note">* Equal contribution. Preprint, 2026.</p>
+  <p><a href="slicing-vision-encoder.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Current vision-language model servers run a request's vision encoder as an uninterruptible pass within a scheduler iteration. For Qwen3.5-9B on a B200, that pass takes 230 ms for a 4K image and 666 ms for a 5K image. Any text request that arrives while the pass runs cannot start its prefill until the pass ends. We introduce a scheduling policy, implemented as a shim in SGLang's scheduler, that runs the vision encoder in slices of whole layers, with about 20 ms of encoder work per iteration. We compare the policy with SGLang's unmodified scheduler (the baseline) on a B200 under a synthetic mix of text and image requests, sent at 70% of the baseline's capacity. We vary the share of images that are 4K or larger (≥4K) across five levels: 0, 0.05, the native share of about 0.1, 0.2 and 0.4. Before collecting data, we used a simple blocking model to predict the direction and size of the gain. Our tests confirmed the predicted direction: as the share of ≥4K images grew, the 95th-percentile (p95) time to first token (TTFT) of text and small-image requests fell to 0.68, 0.29, 0.20, 0.098 and 0.077 of the baseline's, while throughput did not change. The predicted size was off: the measured gains were 8.6 to 75.8 times the prediction. An ablation that keeps everything in the policy except slicing had a p95 TTFT of 0.97–1.66 times the baseline's, so the gain comes from slicing itself. At shares 0.2 and 0.4, the baseline itself was overloaded, so the ratios there partly reflect its long queues. The gain has costs: the median TTFT of requests with large images (1440p and above) was 1.07–1.40 times the baseline's. At shares 0.2 and 0.4, the policy's maximum TTFT exceeded the 30 s limit we set in advance. A pre-registered replication on one H100, with new traces, at half of the baseline's capacity, reduced the same p95 TTFT to 0.12 of the baseline's within every cost limit.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{zhao2026slicing,
+  title  = {Slicing the Vision Encoder Between Scheduler Iterations: What It
+            Buys and What It Costs on Mixed Text and Image Traffic},
+  author = {Zhao, Muhan and Liu, Jack and Liu, Jiaqi and Huang, Wen and Zhao, Dixuan},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/slicing-vision-encoder.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
