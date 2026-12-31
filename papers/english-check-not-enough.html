@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An English Check Is Not Enough: How Model Changes Move an LLM Judge’s Verdicts in Three Languages</title>
+<meta name="description" content="Updating an open judge model moved about as many verdicts in Chinese and Spanish as in English, but 57% of the verdicts that moved in Chinese or Spanish sat on records whose English verdict did not move.">
+<meta name="citation_title" content="An English Check Is Not Enough: How Model Changes Move an LLM Judge’s Verdicts in Three Languages">
+<meta name="citation_author" content="Liu, Jack">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://j45856021-dev.github.io/papers/english-check-not-enough.pdf">
+<meta name="citation_abstract_html_url" content="https://j45856021-dev.github.io/papers/english-check-not-enough.html">
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0b5cad; --rule: #d8dee4; --bg: #ffffff; --code: #f6f8fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --link: #58a6ff; --rule: #30363d; --bg: #0d1117; --code: #161b22; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: var(--muted); }
+  pre { background: var(--code); padding: 12px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+  <p class="note"><a href="../">Jack Liu</a></p>
+
+  <h1>An English Check Is Not Enough: How Model Changes Move an LLM Judge’s Verdicts in Three Languages</h1>
+  <p>Jack Liu</p>
+  <p class="note">Preprint, 2026.</p>
+  <p><a href="english-check-not-enough.pdf">PDF</a></p>
+
+  <h2>Abstract</h2>
+  <p>Teams that use a language model as a judge keep changing it: a new version, another file of the same model, a busier server. Public test sets for judges are mostly in English, so that is where a change is easiest to test, even when the judge also reads other languages. We ask whether such a test holds elsewhere. A judge reads a claim and a study record and answers SUPPORTS, CONTRADICTS or UNRESOLVED. We wrote 204 records with known verdicts from the same templates in English, Chinese and Spanish, and compared open judges before and after four version updates, two changes of file and a change of server load. Updates moved about as many verdicts in each language, but mostly not on the same records: 57% of the verdicts that moved in Chinese or Spanish sat on records whose English verdict did not move. One update raised accuracy by 8.6 points in English and lowered it by 2.9 in Spanish. Judges also disagreed with themselves at temperature 0. With eight requests at a time and reasoning first, two runs differed on 4.6% of the English and 7.8% of the Chinese verdicts, averaged over six models, and even one request at a time, up to 29 of 204 verdicts depended on which prompts came before. A judge that serves several languages should be checked in each of them, more than once and under load.</p>
+
+  <h2>BibTeX</h2>
+<pre>@misc{liu2026english,
+  title  = {An {English} Check Is Not Enough: How Model Changes Move an
+            {LLM} Judge's Verdicts in Three Languages},
+  author = {Liu, Jack},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://j45856021-dev.github.io/papers/english-check-not-enough.html}
+}</pre>
+
+  <footer>Personal website. Views are my own.</footer>
+</main>
+</body>
+</html>
